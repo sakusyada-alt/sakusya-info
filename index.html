@@ -14,46 +14,56 @@
     body {
       background-color: #090d16;
       background-image:
-        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.12), transparent 35%);
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.12), transparent 40%);
       color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
       min-height: 100vh;
+      padding: 40px 20px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 32px 20px;
+      align-items: flex-start;
     }
 
-    .container {
-      max-width: 960px;
+    .wrapper {
+      max-width: 1020px;
       width: 100%;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 24px;
-      padding: 48px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 上段：プロフィール */
+    .profile-grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 48px;
+      grid-template-columns: 310px 1fr;
+      gap: 40px;
       align-items: center;
     }
 
-    /* 左側：スキン表示エリア */
-    .skin-section {
+    .skin-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.4) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.45));
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 20px;
-      padding: 32px 20px;
+      padding: 28px 18px;
+      gap: 12px;
     }
 
     .skin-img {
-      width: 240px;
+      width: 230px;
       height: auto;
       filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
       animation: float 4s ease-in-out infinite;
@@ -64,28 +74,50 @@
       50% { transform: translateY(-10px); }
     }
 
-    /* 右側：プロフィール情報 */
-    .profile-section {
+    .skin-caption {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .profile-main {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .saku-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      flex-shrink: 0;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       width: fit-content;
       padding: 6px 14px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 1px;
       color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 999px;
     }
 
     h1 {
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: -0.5px;
       line-height: 1.1;
@@ -96,148 +128,421 @@
 
     .bio {
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.8;
       color: #cbd5e1;
-    }
-
-    /* 情報グリッド */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
     }
 
     .info-card {
       background: rgba(30, 41, 59, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 14px;
-      padding: 18px 20px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .info-card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
+      padding: 16px 20px;
+      max-width: 420px;
     }
 
     .info-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
       margin-bottom: 6px;
     }
 
     .info-value {
       font-size: 20px;
       font-weight: 700;
-      color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .copy-btn {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
+    .btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.16);
       color: #38bdf8;
       cursor: pointer;
       transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .copy-btn:hover {
+    .btn:hover {
       background: #38bdf8;
-      color: #0f172a;
+      color: #090d16;
     }
 
-    /* タグ一覧 */
-    .tags {
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .server-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(30, 41, 59, 0.72));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .server-card--mc {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.72));
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .server-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #090d16;
+    }
+
+    .server-img--logo {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .server-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .server-name--mc {
+      color: #38bdf8;
+    }
+
+    .server-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .ip-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .server-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .tag {
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      color: #e2e8f0;
+    .btn-gold {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #090d16;
     }
 
-    /* スマホ対応 */
-    @media (max-width: 768px) {
-      .container {
+    .btn-gold:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      color: #090d16;
+    }
+
+    /* テーマ曲プレイヤー */
+    .player-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .track-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .track-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-play {
+      font-size: 15px;
+      padding: 12px 20px;
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-play:hover {
+      background: #4ade80;
+      border-color: #4ade80;
+      color: #052e16;
+    }
+
+    .btn-play.playing {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .status-note {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 820px) {
+      .profile-grid,
+      .server-card {
         grid-template-columns: 1fr;
-        padding: 32px 24px;
-        gap: 32px;
         text-align: center;
+      }
+      .profile-header {
+        justify-content: center;
+      }
+      .info-card {
+        max-width: 100%;
       }
       .badge { margin: 0 auto; }
       h1 { font-size: 36px; }
-      .info-grid { grid-template-columns: 1fr; }
-      .tags { justify-content: center; }
-      .skin-img { width: 180px; }
+      .server-actions { justify-content: center; }
+      .skin-img { width: 185px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- 左：マイクラスキン -->
-    <div class="skin-section">
-      <img src="skin.png" alt="sakusya777 skin" class="skin-img">
-    </div>
+  <div class="wrapper">
+    <!-- プロフィール -->
+    <section class="panel profile-grid">
+      <div class="skin-box">
+        <img src="skin.png" alt="sakusya777 skin" class="skin-img">
+        <div class="skin-caption">🎮 MC Skin: sakusya777</div>
+      </div>
 
-    <!-- 右：プロフィール -->
-    <div class="profile-section">
-      <span class="badge">PROFILE</span>
-      <h1>sakusya777</h1>
-      <p class="bio">
-        Minecraft（PvP・鯖運営）や R.E.P.O. をメインに遊んでいます。<br>
-        Skript やアドオン開発、Discord Bot 作りもやっています。
-      </p>
+      <div class="profile-main">
+        <span class="badge">✨ PROFILE</span>
 
-      <div class="info-grid">
+        <div class="profile-header">
+          <img src="saku.png" alt="作 アイコン" class="saku-icon">
+          <h1>sakusya777</h1>
+        </div>
+
+        <p class="bio">
+          ⛏️ Minecraftや R.E.P.O. をメインに遊んでいます。<br>
+          ⚡ 原神 や ゼンゼロ、白銀の城もやっています。
+        </p>
+
         <div class="info-card">
-          <div class="info-label">Minecraft ID</div>
+          <div class="info-label">🧱 MINECRAFT ID</div>
           <div class="info-value">
             <span id="mcid">sakusya777</span>
-            <button class="copy-btn" onclick="copyMcid()">Copy</button>
+            <button class="btn" onclick="copyText('sakusya777', this)">📋 Copy</button>
           </div>
         </div>
-        <div class="info-card">
-          <div class="info-label">Favorite Game</div>
-          <div class="info-value">R.E.P.O.</div>
+      </div>
+    </section>
+
+    <!-- 参加サーバー紹介 -->
+    <section class="panel">
+      <h2 class="section-title">🏰 参加しているサーバー</h2>
+      <div class="server-list">
+        <div class="server-card">
+          <img src="flag.png" alt="虎魔島王国 旗" class="server-img">
+          <div>
+            <div class="server-name">🐯 虎魔島王国</div>
+            <p class="server-desc">
+              🔥 炎と虎の旗を掲げる参加サーバー！雑談・VC・ネタ企画などワイワイ楽しめるコミュニティだよ。
+            </p>
+            <div class="server-actions">
+              <a href="https://discord.gg/FebyrPWb2" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                🚀 サーバーに参加する
+              </a>
+              <button class="btn" onclick="copyText('https://discord.gg/FebyrPWb2', this)">
+                🔗 招待リンクをコピー
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="server-card server-card--mc">
+          <img src="saku-server.png" alt="さくしゃさーばー ロゴ" class="server-img server-img--logo">
+          <div>
+            <div class="server-name server-name--mc">🧱 さくしゃさーばー</div>
+            <p class="server-desc">
+              🎮 マイクラサーバー！下のIPをコピーしてマルチプレイから接続してね。
+            </p>
+            <div class="ip-box">
+              <span>🌐 nicely-avril.tun.ply.gg</span>
+            </div>
+            <div class="server-actions">
+              <button class="btn" onclick="copyText('nicely-avril.tun.ply.gg', this)">
+                📋 IPをコピー
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="tags">
-        <span class="tag">Minecraft Java / BE</span>
-        <span class="tag">PvP / BedWars</span>
-        <span class="tag">Skript / Add-on</span>
-        <span class="tag">Discord Bot</span>
-        <span class="tag">R.E.P.O.</span>
+    <!-- サーバーテーマ曲 -->
+    <section class="panel">
+      <h2 class="section-title">🎵 サーバーテーマ曲</h2>
+      <div class="player-box">
+        <div class="player-top">
+          <div>
+            <div class="track-title">👑 DrdoraKing</div>
+            <div class="track-sub">虎魔島王国 テーマソング</div>
+          </div>
+          <div class="player-controls">
+            <button id="playBtn" class="btn btn-play" onclick="togglePlay()">▶️ DrdoraKingを流す</button>
+            <button id="loopBtn" class="btn" onclick="toggleLoop()">🔁 ループ: OFF</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="curTime">0:00</span>
+          <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" oninput="seekAudio(this.value)">
+          <span id="durTime">0:00</span>
+        </div>
+
+        <div id="audioStatus" class="status-note">
+          💡 ボタンを押すと再生されるよ（GitHubに <code>drdoraking.mp3</code> を入れてね）
+        </div>
+
+        <audio id="bgm" src="drdoraking.mp3" preload="metadata"></audio>
       </div>
-    </div>
-  </main>
+    </section>
+  </div>
 
   <script>
-    function copyMcid() {
-      const mcid = document.getElementById("mcid").innerText;
-      navigator.clipboard.writeText(mcid).then(() => {
-        const btn = document.querySelector(".copy-btn");
-        btn.innerText = "Copied!";
-        setTimeout(() => { btn.innerText = "Copy"; }, 1500);
+    function copyText(text, btn) {
+      const original = btn.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => { btn.innerText = original; }, 1500);
       });
     }
+
+    const audio = document.getElementById("bgm");
+    const playBtn = document.getElementById("playBtn");
+    const loopBtn = document.getElementById("loopBtn");
+    const seekBar = document.getElementById("seekBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+    const statusEl = document.getElementById("audioStatus");
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    async function togglePlay() {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.innerText = "⏹️ 停止する";
+          playBtn.classList.add("playing");
+          statusEl.innerText = "🎶 再生中：DrdoraKing";
+        } catch (err) {
+          statusEl.innerText = "⚠️ 音源がまだ見つからないか再生できないよ（drdoraking.mp3 を確認してね）";
+        }
+      } else {
+        audio.pause();
+        playBtn.innerText = "▶️ DrdoraKingを流す";
+        playBtn.classList.remove("playing");
+        statusEl.innerText = "⏸️ 一時停止中";
+      }
+    }
+
+    function toggleLoop() {
+      audio.loop = !audio.loop;
+      loopBtn.innerText = audio.loop ? "🔁 ループ: ON" : "🔁 ループ: OFF";
+    }
+
+    function seekAudio(val) {
+      if (audio.duration) {
+        audio.currentTime = (val / 100) * audio.duration;
+      }
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      durTime.innerText = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      curTime.innerText = formatTime(audio.currentTime);
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      if (!audio.loop) {
+        playBtn.innerText = "▶️ DrdoraKingを流す";
+        playBtn.classList.remove("playing");
+        statusEl.innerText = "✅ 再生終了";
+      }
+    });
   </script>
 </body>
 </html>
