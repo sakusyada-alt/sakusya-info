@@ -186,12 +186,6 @@
       gap: 10px;
     }
 
-    .server-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
     .server-card {
       display: grid;
       grid-template-columns: 280px 1fr;
@@ -273,13 +267,14 @@
       color: #090d16;
     }
 
-    /* テーマ曲プレイヤー */
+    /* テーマ曲プレイヤー（虎魔島王国パネル内） */
     .player-box {
+      margin-top: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       background: rgba(30, 41, 59, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.28);
       border-radius: 18px;
       padding: 22px;
     }
@@ -400,55 +395,31 @@
       </div>
     </section>
 
-    <!-- 参加サーバー紹介 -->
+    <!-- 虎魔島王国（Discordサーバー ＋ テーマ曲） -->
     <section class="panel">
-      <h2 class="section-title">🏰 参加しているサーバー</h2>
-      <div class="server-list">
-        <div class="server-card">
-          <img src="flag.png" alt="虎魔島王国 旗" class="server-img">
-          <div>
-            <div class="server-name">🐯 虎魔島王国</div>
-            <p class="server-desc">
-              🔥 炎と虎の旗を掲げる参加サーバー！雑談・VC・ネタ企画などワイワイ楽しめるコミュニティだよ。
-            </p>
-            <div class="server-actions">
-              <a href="https://discord.gg/FebyrPWb2" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-                🚀 サーバーに参加する
-              </a>
-              <button class="btn" onclick="copyText('https://discord.gg/FebyrPWb2', this)">
-                🔗 招待リンクをコピー
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="server-card server-card--mc">
-          <img src="saku-server.png" alt="さくしゃさーばー ロゴ" class="server-img server-img--logo">
-          <div>
-            <div class="server-name server-name--mc">🧱 さくしゃさーばー</div>
-            <p class="server-desc">
-              🎮 マイクラサーバー！下のIPをコピーしてマルチプレイから接続してね。
-            </p>
-            <div class="ip-box">
-              <span>🌐 nicely-avril.tun.ply.gg</span>
-            </div>
-            <div class="server-actions">
-              <button class="btn" onclick="copyText('nicely-avril.tun.ply.gg', this)">
-                📋 IPをコピー
-              </button>
-            </div>
+      <h2 class="section-title">🏰 参加しているDiscordサーバー</h2>
+      <div class="server-card">
+        <img src="flag.png" alt="虎魔島王国 旗" class="server-img">
+        <div>
+          <div class="server-name">🐯 虎魔島王国</div>
+          <p class="server-desc">
+            🔥 炎と虎の旗を掲げる参加サーバー！雑談・VC・ネタ企画などワイワイ楽しめるコミュニティだよ。
+          </p>
+          <div class="server-actions">
+            <a href="https://discord.gg/FebyrPWb2" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              🚀 サーバーに参加する
+            </a>
+            <button class="btn" onclick="copyText('https://discord.gg/FebyrPWb2', this)">
+              🔗 招待リンクをコピー
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- サーバーテーマ曲 -->
-    <section class="panel">
-      <h2 class="section-title">🎵 サーバーテーマ曲</h2>
       <div class="player-box">
         <div class="player-top">
           <div>
-            <div class="track-title">👑 DrdoraKing</div>
+            <div class="track-title">🎵 テーマ曲：👑 DrdoraKing</div>
             <div class="track-sub">虎魔島王国 テーマソング</div>
           </div>
           <div class="player-controls">
@@ -464,10 +435,32 @@
         </div>
 
         <div id="audioStatus" class="status-note">
-          💡 ボタンを押すと再生されるよ（GitHubに <code>drdoraking.mp3</code> を入れてね）
+          💡 ボタンを押すと再生されるよ
         </div>
 
-        <audio id="bgm" src="drdoraking.mp3" preload="metadata"></audio>
+        <audio id="bgm" src="./drdoraking.mp3" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- マイクラサーバー（別枠） -->
+    <section class="panel">
+      <h2 class="section-title">🧱 マイクラサーバー</h2>
+      <div class="server-card server-card--mc">
+        <img src="saku-server.png" alt="さくしゃさーばー ロゴ" class="server-img server-img--logo">
+        <div>
+          <div class="server-name server-name--mc">さくしゃさーばー</div>
+          <p class="server-desc">
+            🎮 マイクラサーバー！下のIPをコピーしてマルチプレイから接続してね。
+          </p>
+          <div class="ip-box">
+            <span>🌐 nicely-avril.tun.ply.gg</span>
+          </div>
+          <div class="server-actions">
+            <button class="btn" onclick="copyText('nicely-avril.tun.ply.gg', this)">
+              📋 IPをコピー
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -504,7 +497,7 @@
           playBtn.classList.add("playing");
           statusEl.innerText = "🎶 再生中：DrdoraKing";
         } catch (err) {
-          statusEl.innerText = "⚠️ 音源がまだ見つからないか再生できないよ（drdoraking.mp3 を確認してね）";
+          statusEl.innerText = `⚠️ 再生エラー: ${err.name} (${err.message})`;
         }
       } else {
         audio.pause();
